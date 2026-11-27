@@ -88,7 +88,7 @@ def share(D, brand=BRAND, keywords=None, stores=None, days=None):
     Returns shares as fractions (None when nothing in scope was measured) plus coverage."""
     keywords = keywords or list(D.volume)
     stores = stores or list(D.stores)
-    days = days or D.days
+    days = D.days if days is None else days  # [] means "no days", not "all days"
     per_kw, applicable, measured, not_measured = {}, 0, 0, []
     for k in keywords:
         acc = defaultdict(float)
@@ -268,7 +268,16 @@ def headline(D, brand=BRAND):
     before, after = periods(D)
     y = share(D, brand, days=[D.latest])
     wk, pwk = share(D, brand, days=after), share(D, brand, days=before)
-    direction = lambda a, b: "down" if a < b - 0.005 else "up" if a > b + 0.005 else "flat"
+    direction = lambda a, b: "n/a" if a is None or b is None else "down" if a < b - 0.005 else "up" if a > b + 0.005 else "flat"
+    if pwk["organic"] is None:  # fewer than 8 days of data: nothing to compare against yet
+        bullets = ["Yesterday (%s): %.0f%% of organic first-screen slots, %.0f%% of sponsored slots, volume-weighted "
+                   "across %d keywords and %d stores." % (D.latest, y["organic"] * 100, y["sponsored"] * 100,
+                                                         len(D.volume), len(D.stores)),
+                   "Only %d day(s) of data so far (%s to %s). Week-on-week comparisons start once there are 8 days." % (
+                       len(D.days), D.days[0], D.latest)]
+        return {"title": "%s holds %.0f%% of organic first-screen slots (%s). Not enough history yet for trends." % (
+                    brand, y["organic"] * 100, D.latest),
+                "bullets": bullets, "text": " ".join(bullets), "yesterday": y, "week": wk, "prev_week": pwk, "worst": None}
     bullets = ["Yesterday (%s): %.0f%% of organic first-screen slots, %.0f%% of sponsored slots, volume-weighted "
                "across %d keywords and %d stores." % (D.latest, y["organic"] * 100, y["sponsored"] * 100,
                                                      len(D.volume), len(D.stores)),

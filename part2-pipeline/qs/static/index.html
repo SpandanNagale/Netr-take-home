@@ -183,10 +183,11 @@ async function load() {
     (h.causes.length ? `<div class="small muted" style="margin-bottom:4px">Why</div><ul>${h.causes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '') +
     `<div class="ctx">${h.bullets.map(b => `<p>${esc(b)}</p>`).join('')}</div>`;
 
-  const k = D.kpis, dOrg = k.organic - k.organic_lw, dSp = k.sponsored - k.sponsored_lw;
+  const k = D.kpis, dOrg = k.organic_lw == null ? null : k.organic - k.organic_lw, dSp = k.sponsored_lw == null ? null : k.sponsored - k.sponsored_lw;
+  const vs = k.last_week_day ? ` vs ${fmtDay(k.last_week_day)}` : ' (no earlier week yet)';
   $('#kpis').innerHTML = [
-    ['Organic share, yesterday', pct(k.organic), `<span class="${cls(dOrg)}">${arrow(dOrg)}${pts(dOrg)}</span> vs ${fmtDay(k.last_week_day)}`],
-    ['Sponsored share, yesterday', pct(k.sponsored), `<span class="${cls(dSp)}">${arrow(dSp)}${pts(dSp)}</span> vs ${fmtDay(k.last_week_day)}`],
+    ['Organic share, yesterday', pct(k.organic), `<span class="${cls(dOrg)}">${arrow(dOrg)}${pts(dOrg)}</span>${vs}`],
+    ['Sponsored share, yesterday', pct(k.sponsored), `<span class="${cls(dSp)}">${arrow(dSp)}${pts(dSp)}</span>${vs}`],
     ['Stock alerts', k.stock_alerts, k.stock_alerts ? 'products out 3+ days at a store' : 'nothing out of stock 3+ days'],
     ['Searches measured, yesterday', pct(k.coverage), 'first screen, real stores only'],
   ].map(([l, v, c]) => `<div class="kpi"><div class="lab">${l}</div><div class="val">${v}</div><div class="cmp">${c}</div></div>`).join('');
@@ -218,7 +219,7 @@ async function load() {
       ${r.causes ? `<ul class="causes">${r.causes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</td>
       <td class="n">${pct(r.organic_before)} → ${pct(r.organic_after)}<div class="small ${cls(r.organic_change)}">${arrow(r.organic_change)}${pts(r.organic_change)}</div></td>
       <td class="n">${pct(r.sponsored_before)} → ${pct(r.sponsored_after)}<div class="small ${cls(r.sponsored_change)}">${arrow(r.sponsored_change)}${pts(r.sponsored_change)}</div></td></tr>`;
-  $('#moves').innerHTML = `<h2>Where we lost and gained ground · ${fmtDay(P.after[0])}–${fmtDay(P.after[1])} vs ${fmtDay(P.before[0])}–${fmtDay(P.before[1])}</h2>
+  $('#moves').innerHTML = !P.before ? '<h2>Where we lost and gained ground</h2><p class="muted">Needs at least 8 days of data to compare two weeks.</p>' : `<h2>Where we lost and gained ground · ${fmtDay(P.after[0])}–${fmtDay(P.after[1])} vs ${fmtDay(P.before[0])}–${fmtDay(P.before[1])}</h2>
     <table><thead><tr><th>Keyword · city</th><th class="n">Organic</th><th class="n">Sponsored</th></tr></thead><tbody>
     ${D.losses.map(row).join('') || '<tr><td colspan="3" class="muted">No meaningful losses this week.</td></tr>'}
     ${D.gains.length ? `<tr><td colspan="3" style="padding-top:14px" class="small muted">Gains</td></tr>` + D.gains.map(row).join('') : ''}</tbody></table>

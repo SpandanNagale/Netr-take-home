@@ -61,9 +61,11 @@ PERIODS = ("yesterday", "last_7_days", "previous_7_days", "all")
 
 
 def _period(D, period):
-    prev7, last7 = M.periods(D)
     if period not in PERIODS:
         raise ToolError("period must be one of %s" % ", ".join(PERIODS))
+    if period == "previous_7_days":
+        return _default_periods(D)[0]
+    prev7, last7 = M.periods(D)
     return {"yesterday": [D.latest], "last_7_days": last7, "previous_7_days": prev7, "all": D.days}[period]
 
 
@@ -82,6 +84,15 @@ def _days(D, start=None, end=None, period=None):
         raise ToolError("no data for that range. Data covers %s to %s only. Omit the dates to use the defaults (last 7 "
                         "days vs the 7 before; explain_change also finds when a change started)." % (D.days[0], D.latest))
     return days
+
+
+def _default_periods(D):
+    """Last 7 days vs the 7 before, or a clear error when there isn't a full earlier week of data yet."""
+    before, after = M.periods(D)
+    if not before:
+        raise ToolError("not enough history for a week-on-week comparison: data covers %s to %s only. Pass explicit "
+                        "before/after dates within that range." % (D.days[0], D.latest))
+    return before, after
 
 
 def _two_periods(D, a):
@@ -154,7 +165,7 @@ def compare_periods(D, a):
     notes = []
     kws = _kws(D, a.get("keywords"))
     ss = _stores(D, a.get("city"), a.get("store"), notes)
-    before, after = _two_periods(D, a) or M.periods(D)
+    before, after = _two_periods(D, a) or _default_periods(D)
     brand = a.get("brand") or M.BRAND
     x, y = M.share(D, brand, kws, ss, before), M.share(D, brand, kws, ss, after)
     out = {"brand": brand, "scope": {"keywords": kws if a.get("keywords") else "all (volume-weighted)", "stores": ss},
@@ -201,7 +212,7 @@ def explain_change(D, a):
         before, after = _two_periods(D, a)
     else:
         since = M.first_change_day(D, M.BRAND, [kw], ss) or M.first_change_day(D, M.BRAND, [kw], ss, "sponsored")
-        before, after = ([d for d in D.days if d < since], [d for d in D.days if d >= since]) if since else M.periods(D)
+        before, after = ([d for d in D.days if d < since], [d for d in D.days if d >= since]) if since else _default_periods(D)
         notes.append("change point detected on %s" % since if since else "no lasting change point; comparing last 7 days with the 7 before")
     e = M.explain(D, kw, ss, before, after)
     return {"keyword": kw, "stores": ss, "before_days": e["before"], "after_days": e["after"], "causes": e["causes"],
@@ -211,7 +222,7 @@ def explain_change(D, a):
 
 def top_movers(D, a):
     by = a.get("by", "city")
-    before, after = _two_periods(D, a) or M.periods(D)
+    before, after = _two_periods(D, a) or _default_periods(D)
     rows = M.movers(D, M.BRAND, before, after, by=by)
     fmt = lambda r: {**{k: v for k, v in r.items() if not isinstance(v, float)},
                      **{k + ("_pts" if "change" in k else "_pct"): round(v * 100, 1) for k, v in r.items()
@@ -353,3 +364,5 @@ def run(D, name, args):
         return {"error": str(e)}
     except (KeyError, TypeError, ValueError, AttributeError) as e:
         return {"error": "bad arguments: %s" % e}
+    except Exception as e:  # a tool bug must not kill the whole answer; the model sees the error and can say so
+        return {"error": "tool failed (%s: %s). Tell the user this could not be computed." % (type(e).__name__, e)}

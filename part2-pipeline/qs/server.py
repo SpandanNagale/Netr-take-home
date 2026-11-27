@@ -48,7 +48,7 @@ def focus(D, worst):
 def build_dashboard(D):
     before, after = M.periods(D)
     h = M.headline(D)
-    last_wk_same_day = D.day_range(end=before[-1], last_n=1)
+    last_wk_same_day = D.day_range(end=before[-1], last_n=1) if before else []
     y, ly = h["yesterday"], M.share(D, days=last_wk_same_day)
     series = {}
     for c in D.cities:
@@ -89,7 +89,7 @@ def build_dashboard(D):
                      "causes": worst["explain"]["causes"] if worst else [],
                      "focus": worst and {"keyword": worst["keyword"], "city": worst["city"], "since": worst["since"]}},
         "kpis": {"organic": p(y["organic"]), "organic_lw": p(ly["organic"]), "sponsored": p(y["sponsored"]),
-                 "sponsored_lw": p(ly["sponsored"]), "last_week_day": last_wk_same_day[0],
+                 "sponsored_lw": p(ly["sponsored"]), "last_week_day": last_wk_same_day[0] if last_wk_same_day else None,
                  "coverage": p(y["coverage"]), "stock_alerts": len(M.stock_alerts(D))},
         "series": series,
         "focus": focus(D, worst),
@@ -97,7 +97,7 @@ def build_dashboard(D):
         "losses": losses, "gains": gains, "keywords": kw_rows,
         "stock_alerts": M.stock_alerts(D),
         "quality": {"issues": D.issues, "coverage_by_day": cov, "excluded": D.excluded},
-        "periods": {"before": [before[0], before[-1]], "after": [after[0], after[-1]]},
+        "periods": {"before": [before[0], before[-1]] if before else None, "after": [after[0], after[-1]]},
         "llm": A.provider(),
     }
 

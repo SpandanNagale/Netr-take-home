@@ -228,6 +228,8 @@ real run caught it. The chat logs show each one. NOTES.md has the details of the
   and the number checker passed it because the number really was in a tool result. Unknown arguments are now rejected.
 - Small models couldn't do date arithmetic ("this week" became 8 or 14 days). Periods are now resolved in code (`period=`).
 - "Not applicable" came back as `null` plus a note, and models still said "0%". The fields now carry the words, not a null.
+- A fresh-clone test that crawled only 2 days crashed the morning page: an empty "previous week" was treated as
+  "all days". Now short history shows "not enough history yet", and comparison tools say how many days exist.
 - The number checker crashed on en dashes ("11–14 Nov"), and Groq blocked Python's default User-Agent.
 - I did **not** relax the grader where a model was genuinely wrong: answering without a tool call, or "0%" for a category
   that isn't sold. Both are the errors the brief is about.
