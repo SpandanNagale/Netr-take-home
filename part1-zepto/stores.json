@@ -1,0 +1,41 @@
+{
+  "_source": "Store IDs discovered from the Zepto web app per address on 26 Nov 2026; store_etas / store_serviceability copied from capture/zepto_search_3stores.har (matched on store_id).",
+  "localities": [
+    {
+      "key": "koramangala",
+      "locality": "Koramangala 5th Block, 560095",
+      "pincode": "560095",
+      "headers": {
+        "store_id": "796c71f3-568e-4d6d-8767-87285ad4f23a",
+        "storeid": "796c71f3-568e-4d6d-8767-87285ad4f23a",
+        "store_ids": "796c71f3-568e-4d6d-8767-87285ad4f23a,843e630a-7896-462d-b7cf-712140483ed3",
+        "store_etas": "{\"796c71f3-568e-4d6d-8767-87285ad4f23a\":8,\"843e630a-7896-462d-b7cf-712140483ed3\":28}",
+        "store_serviceability": "{\"data\":{\"592ccd16-8648-49d7-b9cc-550635594751\":{\"cost\":11215,\"eta\":20,\"type\":\"TERTIARY_STORE\"},\"796c71f3-568e-4d6d-8767-87285ad4f23a\":{\"cost\":493,\"eta\":8,\"type\":\"PRIMARY_STORE\"},\"843e630a-7896-462d-b7cf-712140483ed3\":{\"cost\":11653,\"eta\":28,\"type\":\"SECONDARY_STORE\"}},\"version\":\"v1\"}"
+      }
+    },
+    {
+      "key": "whitefield",
+      "locality": "Whitefield (ITPL Main Road), 560066",
+      "pincode": "560066",
+      "headers": {
+        "store_id": "b4dc8d65-ed2e-4142-81b6-373982b13500",
+        "storeid": "b4dc8d65-ed2e-4142-81b6-373982b13500",
+        "store_ids": "b4dc8d65-ed2e-4142-81b6-373982b13500,0059ff6a-7eb0-477a-a7f5-69256f2c444b",
+        "store_etas": "{\"b4dc8d65-ed2e-4142-81b6-373982b13500\":6,\"0059ff6a-7eb0-477a-a7f5-69256f2c444b\":-1}",
+        "store_serviceability": "{\"data\":{\"0059ff6a-7eb0-477a-a7f5-69256f2c444b\":{\"cost\":11321,\"eta\":22,\"type\":\"SECONDARY_STORE\"},\"7ac7499f-8534-47d9-80c2-a81eaa19fb60\":{\"cost\":10864,\"eta\":15,\"type\":\"TERTIARY_STORE\"},\"93891814-819c-4e05-95a9-48ba1696f039\":{\"cost\":10597,\"eta\":10,\"type\":\"TERTIARY_STORE\"},\"b4dc8d65-ed2e-4142-81b6-373982b13500\":{\"cost\":355,\"eta\":6,\"type\":\"PRIMARY_STORE\"}},\"version\":\"v1\"}"
+      }
+    },
+    {
+      "key": "yelahanka",
+      "locality": "Yelahanka New Town, 560064",
+      "pincode": "560064",
+      "headers": {
+        "store_id": "99949ff5-2335-4704-bbdf-b8f86a90c811",
+        "storeid": "99949ff5-2335-4704-bbdf-b8f86a90c811",
+        "store_ids": "99949ff5-2335-4704-bbdf-b8f86a90c811,07a6d7c0-aea9-434c-846e-9308e495db6a",
+        "store_etas": "{\"99949ff5-2335-4704-bbdf-b8f86a90c811\":11,\"07a6d7c0-aea9-434c-846e-9308e495db6a\":27}",
+        "store_serviceability": "{\"data\":{\"07a6d7c0-aea9-434c-846e-9308e495db6a\":{\"cost\":11593,\"eta\":27,\"type\":\"SECONDARY_STORE\"},\"3123bc8b-6f8b-4eab-828e-5715162320e5\":{\"cost\":10908,\"eta\":15,\"type\":\"TERTIARY_STORE\"},\"779c2c0e-a826-463f-8019-78b46a6e6498\":{\"cost\":11231,\"eta\":21,\"type\":\"TERTIARY_STORE\"},\"99949ff5-2335-4704-bbdf-b8f86a90c811\":{\"cost\":675,\"eta\":11,\"type\":\"PRIMARY_STORE\"}},\"version\":\"v1\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+capture/
+.env
+raw/
+*.db
+__pycache__/
